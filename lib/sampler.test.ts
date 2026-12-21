@@ -45,25 +45,18 @@ describe('sample', () => {
     expect(await sample(now)).toEqual({ skipped: 'away' });
   });
 
-  it('records an idle computer when "stop when away" is off, but never a locked one', async () => {
-    await saveSettings({ stopWhenAway: false });
-    front('https://youtube.com/watch');
+  it('records nothing while the computer is idle', async () => {
     vi.spyOn(browser.idle, 'queryState').mockResolvedValue('idle' as never);
-    expect(await sample(now)).toEqual({ recorded: 'youtube.com' });
-    vi.spyOn(browser.idle, 'queryState').mockResolvedValue('locked' as never);
+    front('https://youtube.com/watch');
     expect(await sample(now)).toEqual({ skipped: 'away' });
   });
 
-  it('follows "record only these sites" and the social list', async () => {
+  it('follows "record only these sites"', async () => {
     await saveSettings({ siteMode: 'only', sitePatterns: ['github.com'] });
     front('https://example.com/');
     expect(await sample(now)).toEqual({ skipped: 'excluded' });
     front('https://gist.github.com/');
     expect(await sample(now)).toEqual({ recorded: 'gist.github.com' });
-
-    await saveSettings({ siteMode: 'except', sitePatterns: [], ignoreSocial: true });
-    front('https://x.com/home');
-    expect(await sample(now)).toEqual({ skipped: 'excluded' });
   });
 
   it('records nothing while another application is in front', async () => {

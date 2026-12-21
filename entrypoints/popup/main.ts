@@ -1,10 +1,10 @@
 import { browser } from 'wxt/browser';
 import { getDay, minuteOfDay, toSpans, touchesActivity } from '@/lib/activity';
-import { localize, t } from '@/lib/i18n';
+import { loadLanguage, localize } from '@/lib/i18n';
 import { cachedFaviconUrl, readCachedFavicon } from '@/lib/icon-color';
 import type { Message } from '@/lib/messages';
 import { drawRuler } from '@/lib/ruler';
-import { getApiKey, getSiteStatus, setSiteTracked, touchesSettings } from '@/lib/settings';
+import { getApiKey, isSiteTracked, setSiteTracked, touchesSettings } from '@/lib/settings';
 import { siteFromUrl } from '@/lib/site';
 import { cacheLook, getCachedLook, resolveLook, type Scheme, type SiteLook } from '@/lib/site-look';
 
@@ -65,13 +65,8 @@ async function render(): Promise<void> {
     void showLook(site, tab);
   }
 
-  const status = await getSiteStatus(site);
-  const tracked = status === 'tracked';
+  const tracked = await isSiteTracked(site);
   siteTracked.checked = tracked;
-  // Kept out by the built-in social list: only the options page lets it in.
-  siteTracked.disabled = status === 'social';
-  if (status === 'social') siteTracked.title = t('socialIgnored');
-  else siteTracked.title = t('recordSite');
   siteSection.classList.toggle('is-off', !tracked);
 
   const now = new Date();
@@ -138,7 +133,7 @@ siteTracked.addEventListener('change', async () => {
 });
 
 signInButton.addEventListener('click', () => {
-  // The service worker runs the flow: the auth window takes focus, which
+  // The service worker runs the flow: the sign-in tab takes focus, which
   // closes this popup and would end anything running here.
   void browser.runtime.sendMessage({ type: 'signIn' } satisfies Message);
 });
@@ -149,6 +144,8 @@ browser.storage.onChanged.addListener((changes, area) => {
   if (touchesSettings(changes, area) || touchesActivity(changes, area)) void render();
 });
 
-localize();
 applyScheme();
-void render();
+void loadLanguage().then(() => {
+  localize();
+  void render();
+});

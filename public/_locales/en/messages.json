@@ -23,9 +23,6 @@
   "accountTitle": {
     "message": "Account"
   },
-  "accountDesc": {
-    "message": "The Tokitoki account this browser sends its time to."
-  },
   "accountDescOut": {
     "message": "Sign in to send your browser time to your Tokitoki account."
   },
@@ -37,42 +34,6 @@
   },
   "signInFailed": {
     "message": "Couldn't sign in. Try again."
-  },
-  "recordedTitle": {
-    "message": "What's recorded"
-  },
-  "recordedDesc": {
-    "message": "Choose how much of each address is sent. Page content and titles are never recorded."
-  },
-  "domainOnly": {
-    "message": "Domain only"
-  },
-  "recommended": {
-    "message": "Recommended"
-  },
-  "fullAddress": {
-    "message": "Full address"
-  },
-  "exampleAddress": {
-    "message": "Address"
-  },
-  "exampleSent": {
-    "message": "Sent"
-  },
-  "away": {
-    "message": "Stop recording when I'm away from the computer"
-  },
-  "sitesTitle": {
-    "message": "Sites"
-  },
-  "sitesDesc": {
-    "message": "Choose which sites are recorded. Rules match by domain."
-  },
-  "trackExcept": {
-    "message": "Record every site except these"
-  },
-  "trackOnly": {
-    "message": "Record only these sites"
   },
   "onlyEmpty": {
     "message": "No sites are recorded until you add one."
@@ -86,32 +47,8 @@
   "invalidSite": {
     "message": "Enter a domain, like example.com or *.example.com."
   },
-  "ignoreSocial": {
-    "message": "Ignore social media"
-  },
-  "builtInList": {
-    "message": "Built-in list"
-  },
-  "projectsTitle": {
-    "message": "Projects"
-  },
-  "projectsDesc": {
-    "message": "Link time on matching addresses to a project. The first matching rule counts."
-  },
-  "addressContains": {
-    "message": "Address contains"
-  },
-  "project": {
-    "message": "Project"
-  },
   "remove": {
     "message": "Remove"
-  },
-  "addRule": {
-    "message": "Add rule"
-  },
-  "addFirstRule": {
-    "message": "Add the first rule"
   },
   "aboutTitle": {
     "message": "About"
@@ -128,9 +65,6 @@
   "saved": {
     "message": "Saved"
   },
-  "socialIgnored": {
-    "message": "Social media is ignored. Change it in Settings."
-  },
   "removeItem": {
     "message": "Remove $ITEM$",
     "placeholders": {
@@ -139,5 +73,44 @@
         "example": "github.com"
       }
     }
+  },
+  "recordTitle": {
+    "message": "Recording"
+  },
+  "recordAll": {
+    "message": "Record every site by default"
+  },
+  "recordAllHint": {
+    "message": "When off, only sites you turn on in the popup are recorded."
+  },
+  "ignoreTitle": {
+    "message": "Ignore list"
+  },
+  "ignoreDesc": {
+    "message": "These sites are never recorded. Sites you turn off in the popup are added here."
+  },
+  "allowTitle": {
+    "message": "Recorded sites"
+  },
+  "allowDesc": {
+    "message": "Only these sites are recorded. Sites you turn on in the popup are added here."
+  },
+  "authWorking": {
+    "message": "Finishing sign-in…"
+  },
+  "authDone": {
+    "message": "Signed in. You can close this tab."
+  },
+  "languageTitle": {
+    "message": "Language"
+  },
+  "languageHint": {
+    "message": "For the popup and these settings."
+  },
+  "languageAuto": {
+    "message": "Browser default"
+  },
+  "sourceCode": {
+    "message": "Source code"
   }
 }

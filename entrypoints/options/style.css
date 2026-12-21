@@ -11,18 +11,13 @@ h3 {
   font-weight: var(--weight-strong);
 }
 
-ul,
-dl,
-dd,
-fieldset {
+h3,
+p,
+ul {
   margin: 0;
-  padding: 0;
-}
-fieldset {
-  border: 0;
-  min-width: 0;
 }
 ul {
+  padding: 0;
   list-style: none;
 }
 
@@ -91,61 +86,30 @@ ul {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.opt-inline {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  & .tag {
-    height: 18px;
-  }
-}
-
-.opt-example {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px 12px;
-  align-items: baseline;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  & dd {
-    overflow-wrap: anywhere;
-  }
-}
-
-.opt-switch {
+/* A switch or a select, with its label and hint to the left. */
+.opt-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+  gap: 16px;
   & label {
     cursor: pointer;
   }
 }
-.opt-switch-end {
+.opt-select {
+  width: auto;
+  padding-inline-end: 4px;
+  cursor: pointer;
+}
+.opt-toggle-end {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
-.opt-social {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.opt-radios {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.opt-radio {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
+/* The list's heading, under a hairline that sets it apart from the switch. */
+.opt-sub {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
 }
 
 .opt-list {
@@ -171,76 +135,12 @@ ul {
   display: flex;
   align-items: center;
   gap: 12px;
-  &:not(:has(.saved, .opt-error:not([hidden]), .btn)) {
+  &:not(:has(.saved, .opt-error:not([hidden]))) {
     display: none;
   }
 }
 .opt-error {
   color: var(--destructive);
-}
-
-.opt-disclosure {
-  & summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    list-style: none;
-    border-radius: 4px;
-    color: var(--muted-foreground);
-  }
-  & summary::-webkit-details-marker {
-    display: none;
-  }
-  & .disc-icon {
-    transition: transform var(--duration);
-  }
-  &[open] .disc-icon {
-    transform: rotate(90deg);
-  }
-  & p {
-    margin-top: 8px;
-    padding-inline-start: 20px;
-  }
-}
-
-.opt-table {
-  width: 100%;
-  border-collapse: collapse;
-  & th {
-    text-align: start;
-    font-weight: var(--weight);
-    padding: 0 0 4px;
-  }
-  & td {
-    padding: 4px 0;
-  }
-  & td + td,
-  & th + td,
-  & td + th {
-    padding-inline-start: 8px;
-  }
-  & td:nth-child(3),
-  & th:nth-child(3) {
-    width: 30%;
-  }
-  & td:last-child {
-    width: 40px;
-  }
-  & .opt-arrow {
-    width: 24px;
-    color: var(--muted-foreground);
-    text-align: center;
-  }
-}
-/* The ghost button lines its icon up with the inputs above it. */
-.opt-flush {
-  margin-inline-start: -12px;
-}
-.opt-empty {
-  padding: 8px 12px;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
 }
 
 .opt-about {

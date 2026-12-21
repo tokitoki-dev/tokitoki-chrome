@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import { recordMinute } from './activity';
 import { getApiKey, getSettings, siteRulesOf } from './settings';
-import { siteStatus } from './site-rules';
+import { isTracked } from './site-rules';
 import { siteFromUrl } from './site';
 
 /**
@@ -21,14 +21,8 @@ export type Sample =
  */
 export async function sample(now = new Date()): Promise<Sample> {
   if (!(await getApiKey())) return { skipped: 'signed-out' };
-  const settings = await getSettings();
-
-  // With "stop when away" off, an idle computer still counts (a video, a
-  // talk); a locked one never does.
-  const idle = await browser.idle.queryState(IDLE_SECONDS);
-  if (idle === 'locked' || (idle === 'idle' && settings.stopWhenAway)) {
-    return { skipped: 'away' };
-  }
+  // Idle or locked, the person is away.
+  if ((await browser.idle.queryState(IDLE_SECONDS)) !== 'active') return { skipped: 'away' };
 
   // When another application is in front, Chrome reports no focused window.
   const window = await browser.windows.getLastFocused({ populate: true });
@@ -37,7 +31,7 @@ export async function sample(now = new Date()): Promise<Sample> {
   const tab = window.tabs?.find((t) => t.active);
   const site = siteFromUrl(tab?.url);
   if (!site) return { skipped: 'not-a-site' };
-  if (siteStatus(site, siteRulesOf(settings)) !== 'tracked') return { skipped: 'excluded' };
+  if (!isTracked(site, siteRulesOf(await getSettings()))) return { skipped: 'excluded' };
 
   await recordMinute(site, now);
   return { recorded: site };

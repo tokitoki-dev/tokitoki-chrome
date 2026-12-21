@@ -1,8 +1,7 @@
 /**
  * Which sites are recorded: one list of domain patterns, read either as the
  * exceptions ("record every site except these") or as the whole of it
- * ("record only these"), plus a built-in list of social sites the person can
- * ignore in the first mode.
+ * ("record only these").
  *
  * A pattern is a host as `siteFromUrl` gives it, optionally led by `*.`:
  * `github.com` and `*.github.com` both match github.com and every subdomain
@@ -14,20 +13,7 @@ export type SiteMode = 'except' | 'only';
 export type SiteRules = {
   mode: SiteMode;
   patterns: readonly string[];
-  ignoreSocial: boolean;
 };
-
-/** Shown under "Built-in list" on the options page, in this order. */
-export const SOCIAL_SITES: readonly string[] = [
-  'facebook.com',
-  'instagram.com',
-  'x.com',
-  'tiktok.com',
-  'reddit.com',
-  'linkedin.com',
-  'threads.net',
-  'bsky.app',
-];
 
 /**
  * A pattern as the person typed or pasted it, made canonical: lower case, no
@@ -71,30 +57,16 @@ export function matchesAny(site: string, patterns: readonly string[]): boolean {
   return patterns.some((p) => matchesPattern(site, p));
 }
 
-/**
- * - `tracked`: recorded.
- * - `listed`: kept out by the list (an exception, or missing from "only").
- * - `social`: kept out by the built-in social list.
- */
-export type SiteStatus = 'tracked' | 'listed' | 'social';
-
-export function siteStatus(site: string, rules: SiteRules): SiteStatus {
-  const listed = matchesAny(site, rules.patterns);
-  if (rules.mode === 'only') return listed ? 'tracked' : 'listed';
-  if (listed) return 'listed';
-  // In "only" mode the list says exactly what is recorded, so the social
-  // list applies to the other mode alone.
-  if (rules.ignoreSocial && matchesAny(site, SOCIAL_SITES)) return 'social';
-  return 'tracked';
+/** Whether a site is recorded: listed in "only" mode, not listed in "except". */
+export function isTracked(site: string, rules: SiteRules): boolean {
+  return matchesAny(site, rules.patterns) === (rules.mode === 'only');
 }
 
 /**
  * The list after the person turns one site on or off from the popup.
  *
  * Turning a site on removes every pattern that keeps it out, `*.bank.com`
- * included (in "except" mode); turning it off adds the site itself. A site
- * kept out by the social list cannot be turned on here: the popup disables
- * its switch and points to the options page.
+ * included (in "except" mode); turning it off adds the site itself.
  */
 export function withSiteTracked(rules: SiteRules, site: string, tracked: boolean): string[] {
   const patterns = [...rules.patterns];

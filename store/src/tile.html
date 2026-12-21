@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/compose.css" />
+    <style>
+      html, body { width: 440px; height: 280px; }
+      .tile { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 0 40px; }
+      .tile h1 { margin: 0; font-size: 26px; line-height: 1.25; }
+    </style>
+  </head>
+  <body>
+    <main class="tile">
+      <img src="/logo/tokitoki-lockup.svg" width="138" height="30" alt="Tokitoki" />
+      <h1 id="h"></h1>
+    </main>
+    <script>
+      const lang = new URLSearchParams(location.search).get('lang') || 'en';
+      document.documentElement.lang = lang.replace('_', '-');
+      document.getElementById('h').textContent = {
+        en: 'See where your time\nin the browser goes',
+        zh_CN: '看清浏览器里的\n时间花在了哪里',
+        ja: 'ブラウザで過ごす時間の\n行き先を見える化',
+      }[lang];
+    </script>
+  </body>
+</html>

@@ -18,6 +18,18 @@ runs. To load a build into your everyday Chrome instead, open
 `chrome://extensions`, turn on Developer mode, and choose "Load unpacked" on
 `.output/chrome-mv3`.
 
+To have `make` reload the extension in your everyday Chrome instead (already
+signed in to the local server, say), add a `web-ext.config.ts` of your own —
+it is gitignored — that turns the runner off:
+
+```ts
+import { defineWebExtConfig } from 'wxt';
+export default defineWebExtConfig({ disabled: true });
+```
+
+Then run `make` and load `.output/chrome-mv3-dev` once; every change after
+that rebuilds and reloads it.
+
 ## Which server a build talks to
 
 `TOKITOKI_BASE_URL` decides, as in the other clients. The Makefile always sets
@@ -35,10 +47,12 @@ entrypoints/        One file or folder per extension entry point. WXT builds
   background.ts     the manifest from what is here.
   popup/
   options/
+  auth/             Where sign-in comes back to (lib/auth.ts)
 lib/                Code shared between entry points, with tests beside it
 public/
   _locales/         Strings: en, ja, zh_CN
   icon/             Toolbar and store icons
+store/              Store screenshots and promo tiles (STORE.md)
 wxt.config.ts       Manifest fields, permissions, build parameters
 ```
 
@@ -46,8 +60,7 @@ wxt.config.ts       Manifest fields, permissions, build parameters
 
 - **Permissions are added with the feature that needs them.** Today:
   `storage`, `tabs` (the active tab's address), `idle` (whether the person is
-  at the computer), `alarms` (the sampling timer), `identity` (the sign-in
-  window), `favicon` (site icons from Chrome's cache), `activeTab` and
+  at the computer), `alarms` (the sampling timer), `favicon` (site icons from Chrome's cache), `activeTab` and
   `scripting` (read the current tab's colour and icons when the popup opens)
   and the Tokitoki server. No content scripts; none of these shows a warning
   at install beyond `tabs`' "read your browsing history".
@@ -59,7 +72,12 @@ wxt.config.ts       Manifest fields, permissions, build parameters
   idle. Listeners are registered synchronously in `main()`; anything that must
   survive a restart goes in `browser.storage`.
 - **Imports are explicit.** WXT's auto-imports are off.
-- **Every user-facing string is in all three locales.**
+- **Every user-facing string is in all three locales**, with the same keys
+  in each (`lib/language.test.ts` checks). The person picks the language on
+  the options page, or follows the browser's. `chrome.i18n` answers only in
+  the browser's language, so pages call `loadLanguage()` from `lib/i18n.ts`
+  before showing text, and `t()` reads the chosen `_locales` file. Only the
+  manifest's name and description stay in the browser's language.
 - **Tests run in Node** against an in-memory browser API
   (`wxt/testing/fake-browser`), so storage and messaging code is testable
   without a browser.
@@ -69,18 +87,25 @@ wxt.config.ts       Manifest fields, permissions, build parameters
 The service worker samples twice a minute, and whenever the active tab,
 window or idle state changes (`lib/sampler.ts`). A sample records the current
 minute against the site in front when the person is signed in, has used the
-computer in the last 60 seconds (unless they turned "stop recording when I'm
-away" off; a locked screen never counts), has a browser window focused, and
+computer in the last 60 seconds (a locked screen never counts), has a
+browser window focused, and
 the site rules let that site through. Minutes are kept per local day in
-`storage.local` (`lib/activity.ts`), seven days at most. Nothing is uploaded
-yet.
+`storage.local` (`lib/activity.ts`), seven days at most.
 
-When uploading lands, every request to `/api/usage-events/batch` must name
-this browser in an `X-Machine-Id` header, as the CLI does: the server keeps a
-device list per account from it and will route a work machine's activity by
-it. The server accepts 64 lowercase hex characters and ignores anything else.
-`lib/machine-id.ts` already provides it: spread `await machineIdHeader()` into
-the request's headers. A browser cannot read the OS machine identity the CLI
+Every two minutes, and right after sign-in, the finished minutes go to
+`/api/usage-events/batch` (`lib/upload.ts`): one app heartbeat per minute a
+site was in front — `source_type: app`, `provider` the browser's macOS bundle
+id (`com.google.Chrome`), `client` its name, `entity` the site with
+`entity_type: domain`. The server times app heartbeats per machine, each to the
+next and at most 90 seconds, so a minute counts as a minute. A heartbeat's id
+hashes machine, minute and site, so a batch sent twice is stored once; what has
+been sent is one timestamp, `uploadedUntil`, in `storage.local`. A 401 means
+the key was revoked, and signs the browser out.
+
+Every request names this browser in an `X-Machine-Id` header, as the CLI does:
+the server keeps a device list per account from it and will route a work
+machine's activity by it. The server accepts 64 lowercase hex characters and
+ignores anything else (`lib/machine-id.ts`). A browser cannot read the OS machine identity the CLI
 derives its id from, so the module makes 32 random bytes once and keeps them
 as hex in `storage.local` — per machine, never `storage.sync`, or every synced
 browser would claim to be the same device. This id is therefore a second
@@ -91,25 +116,24 @@ them.
 
 The options page (`entrypoints/options/`) follows the design canvas's
 "选项页" artboard, but opens in its own tab (`open_in_tab`) rather than in
-the dialog on chrome://extensions, with the lockup above the card. Every change is saved as it is made, to `storage.sync`
+the dialog on chrome://extensions, with the lockup above the card. Signed out, only the
+account section shows. Every change is saved as it is made, to `storage.sync`
 through `lib/settings.ts`, and "Saved" shows beside the control for 2s.
 
 - **Account**: who the key belongs to (from the token response's optional
-  `email` / `username`) and the server. Signing out forgets the key on every
-  synced device but leaves it valid on the server, where the CLI and editors
-  use the same one.
-- **What's recorded** (`lib/address.ts`): domain only (default) or the full
-  address, which still drops the query string and fragment.
-- **Sites** (`lib/site-rules.ts`): one list of domain patterns, read as
-  exceptions or as the only sites recorded. `github.com` and `*.github.com`
-  both match the domain and its subdomains; a port in a pattern must match.
-  "Ignore social media" applies to the first mode only: in the second, the
-  list is all that is recorded. The popup's switch edits the same list, and
-  is disabled on a site only the social list keeps out.
-- **Projects** (`lib/address.ts`): "address contains → project", first match
-  wins; a rule with either side blank stays on the page but is not saved.
+  `email` / `username`). Signing out forgets the key on every synced device
+  but leaves it valid on the server, where the CLI and editors use the same
+  one.
+- **Recording** (`lib/site-rules.ts`): "Record every site by default" is the
+  site mode, on for "every site except these", off for "only these". Below
+  it, one list of domain patterns: the ignore list in the first mode, the
+  recorded sites in the second. `github.com` and `*.github.com` both match
+  the domain and its subdomains; a port in a pattern must match. The popup's
+  switch edits the same list.
 
-The record mode and project rules have no effect until uploading exists.
+`recordMode` and `projectRules` (`lib/address.ts`) stay in the settings for
+uploading, which does not exist yet, but have no control on the page: each
+stays at its default (domain only, no rules).
 
 ## A site's colour and icon
 
@@ -173,10 +197,22 @@ The icon chosen from the page is the one declared for the popup's scheme.
 
 ## Sign-in
 
-`lib/auth.ts` runs OAuth 2.0 authorization code with PKCE through
-`chrome.identity.launchWebAuthFlow` and stores the API key it receives; the
-comment at the top of that file is the contract the server has to implement
-(`/oauth/authorize` and `/oauth/token`). Until it does, the button fails.
-Until it does, builds made through `make` count as signed in without a key
-(`TOKITOKI_FAKE_SIGN_IN=1`, see `lib/config.ts`). To see the signed-out popup,
-build with `make TOKITOKI_FAKE_SIGN_IN=0 build`. Release builds never set it.
+`lib/auth.ts` runs OAuth 2.0 authorization code with PKCE in a tab opened
+beside the current one, and stores the API key it receives; the comment at the
+top of that file is the contract. The server ends the flow by redirecting the
+tab to the extension's own `auth.html` (web-accessible to the server's origin
+only), which redeems the code, closes the tab and returns to the one sign-in
+began on. A tab rather than `chrome.identity.launchWebAuthFlow`, whose window
+cannot be sized and fills a whole Space when Chrome is full screen. The server side lives in
+tokitoki-nextjs: `/oauth/authorize` (sign in if needed, then a consent page
+naming the account), `/oauth/token` (code and verifier for the person's API
+key, the one the CLI and the editors use), `lib/client-oauth*.ts` and the
+`client_oauth_codes` table. Its redirect is `chrome-extension://<id>/auth.html`,
+and which ids may ask is `BROWSER_EXTENSION_IDS` on the server (comma
+separated). Unset, a development server lets any id in, so an unpacked build
+signs in; production lets none in, so the store's id must be listed there
+(STORE.md).
+
+To sign in against the local server from a machine that is not running it,
+forward the port so the server's own `APP_URL` (`http://localhost:9093`) is
+right on this side too: `ssh -N -L 9093:localhost:9093 <host>`.

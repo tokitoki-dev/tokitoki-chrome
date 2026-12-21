@@ -6,7 +6,6 @@ import {
   getAccount,
   getApiKey,
   getSettings,
-  getSiteStatus,
   isSiteTracked,
   readSettings,
   saveSettings,
@@ -29,12 +28,17 @@ describe('settings', () => {
     expect(await getAccount()).toEqual({});
   });
 
+  it('keeps a language choice', () => {
+    expect(readSettings({ language: 'ja' }).language).toBe('ja');
+  });
+
   it('starts from the defaults and ignores malformed values', async () => {
     expect(await getSettings()).toEqual(DEFAULT_SETTINGS);
     expect(
       readSettings({
+        language: 'fr',
         recordMode: 'everything',
-        stopWhenAway: 'yes',
+        siteMode: 'some',
         sitePatterns: ['github.com', 3, ''],
         projectRules: [{ match: 'a', project: 'b', extra: 1 }, { match: 'a' }, null],
       }),
@@ -58,11 +62,6 @@ describe('settings', () => {
     expect(await isSiteTracked('gitlab.com')).toBe(true);
     await setSiteTracked('github.com', true);
     expect(await isSiteTracked('github.com')).toBe(true);
-  });
-
-  it('says when the social list keeps a site out', async () => {
-    await saveSettings({ ignoreSocial: true });
-    expect(await getSiteStatus('www.reddit.com')).toBe('social');
   });
 
   it('notices changes to the key, the account and every option, in sync only', () => {

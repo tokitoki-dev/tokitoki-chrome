@@ -30,6 +30,22 @@ export async function getDay(date: Date): Promise<DayActivity> {
   return day && typeof day === 'object' ? (day as DayActivity) : {};
 }
 
+/** Every minute kept, as the time it starts at, with its site. */
+export async function allMinutes(): Promise<{ site: string; at: Date }[]> {
+  const all = await browser.storage.local.get(null);
+  const out: { site: string; at: Date }[] = [];
+  for (const [key, value] of Object.entries(all)) {
+    const match = /^activity:(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+    if (!match || !value || typeof value !== 'object') continue;
+    const [, y, m, d] = match.map(Number) as [number, number, number, number];
+    for (const [site, minutes] of Object.entries(value as DayActivity)) {
+      // Local midnight plus the minute: a day's key and minutes are local.
+      for (const minute of minutes) out.push({ site, at: new Date(y, m - 1, d, 0, minute) });
+    }
+  }
+  return out;
+}
+
 // Samples arrive from alarms and tab events that can overlap; the
 // read-modify-write below must not interleave, or one sample erases another.
 let queue: Promise<unknown> = Promise.resolve();

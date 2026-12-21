@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isTracked,
   matchesPattern,
   normalizePattern,
-  siteStatus,
   withSiteTracked,
   type SiteRules,
 } from './site-rules';
@@ -44,29 +44,20 @@ describe('matchesPattern', () => {
 const rules = (r: Partial<SiteRules>): SiteRules => ({
   mode: 'except',
   patterns: [],
-  ignoreSocial: false,
   ...r,
 });
 
-describe('siteStatus', () => {
+describe('isTracked', () => {
   it('records every site but the exceptions', () => {
     const r = rules({ patterns: ['*.bank.com'] });
-    expect(siteStatus('github.com', r)).toBe('tracked');
-    expect(siteStatus('online.bank.com', r)).toBe('listed');
+    expect(isTracked('github.com', r)).toBe(true);
+    expect(isTracked('online.bank.com', r)).toBe(false);
   });
 
   it('records only the listed sites', () => {
     const r = rules({ mode: 'only', patterns: ['github.com'] });
-    expect(siteStatus('gist.github.com', r)).toBe('tracked');
-    expect(siteStatus('example.com', r)).toBe('listed');
-  });
-
-  it('applies the social list to "except" mode alone', () => {
-    expect(siteStatus('old.reddit.com', rules({ ignoreSocial: true }))).toBe('social');
-    expect(siteStatus('old.reddit.com', rules({ ignoreSocial: false }))).toBe('tracked');
-    expect(
-      siteStatus('reddit.com', rules({ mode: 'only', patterns: ['reddit.com'], ignoreSocial: true })),
-    ).toBe('tracked');
+    expect(isTracked('gist.github.com', r)).toBe(true);
+    expect(isTracked('example.com', r)).toBe(false);
   });
 });
 

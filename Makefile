@@ -12,9 +12,6 @@
 #                   machine, to load there as an unpacked extension
 
 export TOKITOKI_BASE_URL := http://localhost:9093
-# Signed in without a key until the server's sign-in exists (lib/config.ts).
-# `make TOKITOKI_FAKE_SIGN_IN=0 …` to see the signed-out popup.
-export TOKITOKI_FAKE_SIGN_IN ?= 1
 
 .DEFAULT_GOAL := dev
 .PHONY: dev build zip check clean remote

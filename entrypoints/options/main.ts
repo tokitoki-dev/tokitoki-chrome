@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
-import { isCompleteRule, recordedAddress, type ProjectRule, type RecordMode } from '@/lib/address';
-import { BASE_URL } from '@/lib/config';
-import { localize, t } from '@/lib/i18n';
+import { BASE_URL, PRIVACY_URL, REPO_URL } from '@/lib/config';
+import { loadLanguage, localize, t } from '@/lib/i18n';
+import { isLanguageChoice } from '@/lib/language';
 import type { Message, SignInReply } from '@/lib/messages';
 import {
   getAccount,
@@ -12,18 +12,12 @@ import {
   touchesSettings,
   type Settings,
 } from '@/lib/settings';
-import { normalizePattern, SOCIAL_SITES, type SiteMode } from '@/lib/site-rules';
+import { normalizePattern } from '@/lib/site-rules';
 
 const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
-const radios = (name: string) => [...document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)];
-
-/** The address the "What's recorded" example shows, query string and all. */
-const EXAMPLE_URL = 'https://github.com/acme/api/pull/42?tab=files';
 
 /** What storage holds, as last read or written by this page. */
 let settings: Settings;
-/** The project rules on the page: the stored ones plus any still being written. */
-let projectRows: ProjectRule[] = [];
 
 // ---------- Saving ----------
 
@@ -42,7 +36,7 @@ function flashSaved(key: keyof Settings): void {
 }
 
 async function save<K extends keyof Settings>(key: K, value: Settings[K]): Promise<void> {
-  settings[key] = key === 'projectRules' ? ((value as ProjectRule[]).filter(isCompleteRule) as Settings[K]) : value;
+  settings[key] = value;
   await saveSettings({ [key]: value });
   flashSaved(key);
 }
@@ -52,16 +46,17 @@ async function save<K extends keyof Settings>(key: K, value: Settings[K]): Promi
 const signInButton = $<HTMLButtonElement>('sign-in');
 const signInError = $('sign-in-error');
 
+/** Signed out, the account section is all there is. */
 async function renderAccount(): Promise<void> {
   const signedIn = (await getApiKey()) !== null;
-  $('account-desc').textContent = t(signedIn ? 'accountDesc' : 'accountDescOut');
+  $('account-desc').hidden = signedIn;
   $('signed-in').hidden = !signedIn;
   $('signed-out').hidden = signedIn;
+  for (const section of document.querySelectorAll<HTMLElement>('[data-signed-in]')) section.hidden = !signedIn;
   if (!signedIn) return;
   const account = await getAccount();
   $('account-name').textContent =
     account.email ?? (account.username ? `@${account.username}` : t('signedIn'));
-  $('account-server').textContent = new URL(BASE_URL).host;
 }
 
 signInButton.addEventListener('click', async () => {
@@ -79,36 +74,25 @@ signInButton.addEventListener('click', async () => {
 
 $('sign-out').addEventListener('click', () => void signOut());
 
-// ---------- What's recorded ----------
+// ---------- Recording ----------
 
-const stopWhenAway = $<HTMLInputElement>('stop-when-away');
-
-function renderRecorded(): void {
-  for (const radio of radios('record-mode')) radio.checked = radio.value === settings.recordMode;
-  $('example-sent').textContent = recordedAddress(EXAMPLE_URL, settings.recordMode);
-  stopWhenAway.checked = settings.stopWhenAway;
-}
-
-for (const radio of radios('record-mode')) {
-  radio.addEventListener('change', async () => {
-    await save('recordMode', radio.value as RecordMode);
-    renderRecorded();
-  });
-}
-stopWhenAway.addEventListener('change', () => void save('stopWhenAway', stopWhenAway.checked));
-
-// ---------- Sites ----------
-
+/*
+ * "Record every site by default" is siteMode: on is "except", off is "only".
+ * The one list below it is the ignore list in the first mode and the list of
+ * recorded sites in the second; the popup's switch edits the same list.
+ */
+const recordAll = $<HTMLInputElement>('record-all');
 const siteList = $<HTMLUListElement>('site-list');
 const siteRow = $<HTMLTemplateElement>('site-row');
 const addSiteForm = $<HTMLFormElement>('add-site');
 const addSiteInput = $<HTMLInputElement>('add-site-input');
 const addSiteError = $('add-site-error');
-const ignoreSocial = $<HTMLInputElement>('ignore-social');
 
 function renderSites(): void {
-  for (const radio of radios('site-mode')) radio.checked = radio.value === settings.siteMode;
   const only = settings.siteMode === 'only';
+  recordAll.checked = !only;
+  $('list-title').textContent = t(only ? 'allowTitle' : 'ignoreTitle');
+  $('list-desc').textContent = t(only ? 'allowDesc' : 'ignoreDesc');
 
   siteList.replaceChildren(
     ...settings.sitePatterns.map((pattern, index) => {
@@ -126,9 +110,6 @@ function renderSites(): void {
   );
 
   $('only-empty').hidden = !(only && settings.sitePatterns.length === 0);
-  // In "only" mode the list is the whole of what is recorded.
-  $('social').hidden = only;
-  ignoreSocial.checked = settings.ignoreSocial;
 }
 
 async function editPattern(index: number, input: HTMLInputElement): Promise<void> {
@@ -177,79 +158,46 @@ addSiteForm.addEventListener('submit', async (event) => {
 });
 addSiteInput.addEventListener('input', () => showAddSiteError(false));
 
-for (const radio of radios('site-mode')) {
-  radio.addEventListener('change', async () => {
-    await save('siteMode', radio.value as SiteMode);
-    renderSites();
-  });
-}
-ignoreSocial.addEventListener('change', () => void save('ignoreSocial', ignoreSocial.checked));
-$('social-list').textContent = SOCIAL_SITES.join(', ');
+recordAll.addEventListener('change', async () => {
+  await save('siteMode', recordAll.checked ? 'except' : 'only');
+  renderSites();
+});
 
-// ---------- Projects ----------
+// ---------- Language ----------
 
-const projectTable = $('project-table');
-const projectBody = $('project-rows');
-const projectRow = $<HTMLTemplateElement>('project-row');
-const addRule = $<HTMLButtonElement>('add-rule');
+const languageSelect = $<HTMLSelectElement>('language');
 
-function renderProjects(): void {
-  const empty = projectRows.length === 0;
-  projectTable.hidden = empty;
-  $('project-empty').hidden = !empty;
-  addRule.className = empty ? 'btn btn--outline' : 'btn btn--ghost opt-flush';
-  $('add-rule-label').textContent = t(empty ? 'addFirstRule' : 'addRule');
-
-  projectBody.replaceChildren(
-    ...projectRows.map((rule, index) => {
-      const row = projectRow.content.firstElementChild!.cloneNode(true) as HTMLTableRowElement;
-      for (const input of row.querySelectorAll<HTMLInputElement>('input')) {
-        const field = input.dataset.field as keyof ProjectRule;
-        input.value = rule[field];
-        input.setAttribute('aria-label', t(field === 'match' ? 'addressContains' : 'project'));
-        input.addEventListener('input', () => {
-          projectRows[index] = { ...projectRows[index]!, [field]: input.value };
-        });
-        input.addEventListener('change', () => void saveProjectRules());
-      }
-      const remove = row.querySelector('button')!;
-      remove.setAttribute('aria-label', t('removeItem', rule.match || t('remove')));
-      remove.title = t('remove');
-      remove.addEventListener('click', async () => {
-        projectRows.splice(index, 1);
-        renderProjects();
-        addRule.focus();
-        await saveProjectRules();
-      });
-      return row;
-    }),
-  );
+/** Every text on the page again, in the language now chosen. */
+async function relocalize(): Promise<void> {
+  await loadLanguage();
+  localize();
+  document.title = t('optionsTitle');
+  languageSelect.value = settings.language;
+  renderSites();
+  await renderAccount();
 }
 
-/** Saves the complete rules, if they differ from what storage holds. */
-async function saveProjectRules(): Promise<void> {
-  const rules = projectRows.map(({ match, project }) => ({ match: match.trim(), project: project.trim() }));
-  if (JSON.stringify(rules.filter(isCompleteRule)) === JSON.stringify(settings.projectRules)) return;
-  await save('projectRules', rules);
-}
-
-addRule.addEventListener('click', () => {
-  projectRows.push({ match: '', project: '' });
-  renderProjects();
-  projectBody.querySelector<HTMLInputElement>('tr:last-child input')?.focus();
+languageSelect.addEventListener('change', async () => {
+  if (!isLanguageChoice(languageSelect.value)) return;
+  settings.language = languageSelect.value;
+  await saveSettings({ language: settings.language });
+  await relocalize();
+  // After: "Saved" in the language just chosen.
+  flashSaved('language');
 });
 
 // ---------- About ----------
 
 $('version').textContent = browser.runtime.getManifest().version;
-$<HTMLAnchorElement>('privacy').href = new URL('/privacy', BASE_URL).toString();
+$<HTMLAnchorElement>('privacy').href = PRIVACY_URL;
+$<HTMLAnchorElement>('source').href = REPO_URL;
 $<HTMLAnchorElement>('dashboard').href = new URL('/dashboard', BASE_URL).toString();
 
 // ---------- Changes made elsewhere ----------
 
 /**
  * The popup's switch, another device through sync, or a second options
- * page. A section is drawn again only when what storage holds differs from
+ * page. The list is drawn again only when what storage holds differs from
  * what this page last saw, so this page's own writes leave the field the
  * person is typing in alone.
  */
@@ -260,29 +208,18 @@ browser.storage.onChanged.addListener(async (changes, area) => {
   const fresh = await getSettings();
   const differs = (...keys: (keyof Settings)[]) =>
     keys.some((k) => JSON.stringify(fresh[k]) !== JSON.stringify(settings[k]));
-  const recorded = differs('recordMode', 'stopWhenAway');
-  const sites = differs('siteMode', 'sitePatterns', 'ignoreSocial');
-  const projects = differs('projectRules');
+  const sites = differs('siteMode', 'sitePatterns');
+  const language = differs('language');
   settings = fresh;
-  if (recorded) renderRecorded();
-  if (sites) renderSites();
-  if (projects) {
-    projectRows = fresh.projectRules.map((r) => ({ ...r }));
-    renderProjects();
-  }
+  if (language) await relocalize();
+  else if (sites) renderSites();
 });
 
 // ---------- Start ----------
 
 async function start(): Promise<void> {
-  localize();
-  document.title = t('optionsTitle');
   settings = await getSettings();
-  projectRows = settings.projectRules.map((r) => ({ ...r }));
-  renderRecorded();
-  renderSites();
-  renderProjects();
-  await renderAccount();
+  await relocalize();
 }
 
 void start();

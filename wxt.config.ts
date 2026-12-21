@@ -15,17 +15,19 @@ export default defineConfig({
     default_locale: 'en',
     homepage_url: 'https://tokitoki.dev',
     // tabs: the active tab's address. idle: whether the person is at the
-    // computer. alarms: the sampling timer. identity: the sign-in window.
+    // computer. alarms: the sampling timer.
     // favicon: site icons from Chrome's own cache, with no network request.
     // activeTab + scripting: when the person opens the popup, read that one
     // tab's theme colour and declared icons; no access to any other page.
-    permissions: ['storage', 'tabs', 'idle', 'alarms', 'identity', 'favicon', 'activeTab', 'scripting'],
+    permissions: ['storage', 'tabs', 'idle', 'alarms', 'favicon', 'activeTab', 'scripting'],
     host_permissions: [`${baseUrl(mode)}/*`],
+    // Sign-in ends with the server redirecting the tab to auth.html; only the
+    // server may send a tab there (lib/auth.ts).
+    web_accessible_resources: [{ resources: ['auth.html'], matches: [`${baseUrl(mode)}/*`] }],
   }),
   vite: ({ mode }) => ({
     define: {
       __TOKITOKI_BASE_URL__: JSON.stringify(baseUrl(mode)),
-      __TOKITOKI_FAKE_SIGN_IN__: JSON.stringify(process.env.TOKITOKI_FAKE_SIGN_IN === '1'),
     },
   }),
   webExt: {

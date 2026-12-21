@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import { isCompleteRule, type ProjectRule, type RecordMode } from './address';
-import { FAKE_SIGN_IN } from './config';
-import { siteStatus, withSiteTracked, type SiteMode, type SiteRules, type SiteStatus } from './site-rules';
+import { isLanguageChoice, type LanguageChoice } from './language';
+import { isTracked, withSiteTracked, type SiteMode, type SiteRules } from './site-rules';
 
 /**
  * Everything on the options page, and the key, live in storage.sync so they
@@ -16,21 +16,18 @@ const ACCOUNT = 'account';
 export type Account = { email?: string; username?: string };
 
 export type Settings = {
+  language: LanguageChoice;
   recordMode: RecordMode;
-  /** Off: time counts while the computer is idle too (a video, a talk). */
-  stopWhenAway: boolean;
   siteMode: SiteMode;
   sitePatterns: string[];
-  ignoreSocial: boolean;
   projectRules: ProjectRule[];
 };
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
+  language: 'auto',
   recordMode: 'domain',
-  stopWhenAway: true,
   siteMode: 'except',
   sitePatterns: [],
-  ignoreSocial: false,
   projectRules: [],
 };
 
@@ -41,7 +38,7 @@ const SETTING_KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[];
 export async function getApiKey(): Promise<string | null> {
   const { [API_KEY]: key } = await browser.storage.sync.get(API_KEY);
   if (typeof key === 'string' && key) return key;
-  return FAKE_SIGN_IN ? 'fake-sign-in' : null;
+  return null;
 }
 
 export async function setApiKey(key: string, account: Account = {}): Promise<void> {
@@ -73,10 +70,9 @@ export async function signOut(): Promise<void> {
 export function readSettings(stored: Record<string, unknown>): Settings {
   const s: Settings = { ...DEFAULT_SETTINGS, sitePatterns: [], projectRules: [] };
   const v = stored;
+  if (isLanguageChoice(v.language)) s.language = v.language;
   if (v.recordMode === 'domain' || v.recordMode === 'full') s.recordMode = v.recordMode;
-  if (typeof v.stopWhenAway === 'boolean') s.stopWhenAway = v.stopWhenAway;
   if (v.siteMode === 'except' || v.siteMode === 'only') s.siteMode = v.siteMode;
-  if (typeof v.ignoreSocial === 'boolean') s.ignoreSocial = v.ignoreSocial;
   if (Array.isArray(v.sitePatterns)) {
     s.sitePatterns = v.sitePatterns.filter((p): p is string => typeof p === 'string' && !!p);
   }
@@ -103,19 +99,11 @@ export async function saveSettings(changes: Partial<Settings>): Promise<void> {
 }
 
 export function siteRulesOf(settings: Settings): SiteRules {
-  return {
-    mode: settings.siteMode,
-    patterns: settings.sitePatterns,
-    ignoreSocial: settings.ignoreSocial,
-  };
-}
-
-export async function getSiteStatus(site: string): Promise<SiteStatus> {
-  return siteStatus(site, siteRulesOf(await getSettings()));
+  return { mode: settings.siteMode, patterns: settings.sitePatterns };
 }
 
 export async function isSiteTracked(site: string): Promise<boolean> {
-  return (await getSiteStatus(site)) === 'tracked';
+  return isTracked(site, siteRulesOf(await getSettings()));
 }
 
 /** The popup's switch for the current site. */

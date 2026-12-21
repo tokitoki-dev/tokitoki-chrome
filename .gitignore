@@ -23,5 +23,8 @@ coverage/
 *.swp
 .vscode/
 
+# Per-developer WXT runner settings
+web-ext.config.ts
+
 # Local agent settings
 .claude/settings.local.json

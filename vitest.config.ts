@@ -10,6 +10,5 @@ export default defineConfig({
   plugins: [WxtVitest()],
   define: {
     __TOKITOKI_BASE_URL__: JSON.stringify(resolveBaseUrl('development')),
-    __TOKITOKI_FAKE_SIGN_IN__: 'false',
   },
 });

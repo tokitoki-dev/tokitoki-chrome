@@ -9,8 +9,9 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <!-- Opens in its own tab. Every change is saved as it is made; "Saved"
-         shows beside the control for 2s. -->
+    <!-- Opens in its own tab. Signed out, only account and language show.
+         Every change is saved as it is made; "Saved" shows beside the
+         control for 2s. -->
     <main class="options">
       <header class="opt-head">
         <span class="brand">
@@ -23,13 +24,10 @@
         <!-- Account -->
         <section class="opt-card" aria-labelledby="account-title">
           <h2 id="account-title" class="title" data-i18n="accountTitle"></h2>
-          <p id="account-desc" class="muted"></p>
+          <p id="account-desc" class="muted" data-i18n="accountDescOut"></p>
           <div class="opt-body">
             <div id="signed-in" class="opt-row" hidden>
-              <div class="opt-account">
-                <p id="account-name"></p>
-                <p id="account-server" class="small muted"></p>
-              </div>
+              <p id="account-name" class="opt-account"></p>
               <button id="sign-out" class="btn btn--outline" type="button" data-i18n="signOut"></button>
             </div>
             <div id="signed-out" hidden>
@@ -39,62 +37,25 @@
           </div>
         </section>
 
-        <!-- What is recorded -->
-        <section class="opt-card" aria-labelledby="recorded-title">
-          <h2 id="recorded-title" class="title" data-i18n="recordedTitle"></h2>
-          <p class="muted" data-i18n="recordedDesc"></p>
+        <!-- Recording -->
+        <section class="opt-card" data-signed-in aria-labelledby="record-title" hidden>
+          <h2 id="record-title" class="title" data-i18n="recordTitle"></h2>
           <div class="opt-body">
-            <fieldset class="opt-inline">
-              <legend class="sr-only" data-i18n="recordedTitle"></legend>
-              <div class="segmented">
-                <input type="radio" name="record-mode" id="record-domain" value="domain" />
-                <label for="record-domain">
-                  <svg class="icon seg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-                  <span data-i18n="domainOnly"></span>
-                  <span class="tag" data-i18n="recommended"></span>
-                </label>
-                <input type="radio" name="record-mode" id="record-full" value="full" />
-                <label for="record-full">
-                  <svg class="icon seg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-                  <span data-i18n="fullAddress"></span>
-                </label>
+            <div class="opt-toggle">
+              <div>
+                <label for="record-all" data-i18n="recordAll"></label>
+                <p class="small muted" data-i18n="recordAllHint"></p>
               </div>
-              <span class="saved-slot" data-saved="recordMode"></span>
-            </fieldset>
-            <dl class="opt-example">
-              <dt class="small muted" data-i18n="exampleAddress"></dt>
-              <dd class="mono small muted">https://github.com/acme/api/pull/42?tab=files</dd>
-              <dt class="small muted" data-i18n="exampleSent"></dt>
-              <dd id="example-sent" class="mono"></dd>
-            </dl>
-            <div class="opt-switch">
-              <label for="stop-when-away" data-i18n="away"></label>
-              <span class="opt-switch-end">
-                <span class="saved-slot" data-saved="stopWhenAway"></span>
-                <input id="stop-when-away" class="switch" type="checkbox" role="switch" />
+              <span class="opt-toggle-end">
+                <span class="saved-slot" data-saved="siteMode"></span>
+                <input id="record-all" class="switch" type="checkbox" role="switch" />
               </span>
             </div>
-          </div>
-        </section>
-
-        <!-- Sites -->
-        <section class="opt-card" aria-labelledby="sites-title">
-          <h2 id="sites-title" class="title" data-i18n="sitesTitle"></h2>
-          <p class="muted" data-i18n="sitesDesc"></p>
-          <div class="opt-body">
-            <fieldset class="opt-radios">
-              <legend class="sr-only" data-i18n="sitesTitle"></legend>
-              <label class="opt-radio">
-                <input type="radio" class="radio" name="site-mode" value="except" />
-                <span data-i18n="trackExcept"></span>
-              </label>
-              <label class="opt-radio">
-                <input type="radio" class="radio" name="site-mode" value="only" />
-                <span data-i18n="trackOnly"></span>
-                <span class="saved-slot" data-saved="siteMode"></span>
-              </label>
-            </fieldset>
-            <ul id="site-list" class="opt-list"></ul>
+            <div class="opt-sub">
+              <h3 id="list-title" class="title"></h3>
+              <p id="list-desc" class="small muted"></p>
+            </div>
+            <ul id="site-list" class="opt-list" aria-labelledby="list-title"></ul>
             <p id="only-empty" class="note small" data-i18n="onlyEmpty" hidden></p>
             <form id="add-site" class="opt-add" novalidate>
               <input
@@ -115,59 +76,37 @@
               <span id="add-site-error" class="small opt-error" role="alert" hidden data-i18n="invalidSite"></span>
               <span class="saved-slot" data-saved="sitePatterns"></span>
             </p>
-            <div id="social" class="opt-social">
-              <div class="opt-switch">
-                <label for="ignore-social" data-i18n="ignoreSocial"></label>
-                <span class="opt-switch-end">
-                  <span class="saved-slot" data-saved="ignoreSocial"></span>
-                  <input id="ignore-social" class="switch" type="checkbox" role="switch" />
-                </span>
-              </div>
-              <details class="opt-disclosure">
-                <summary>
-                  <svg class="icon disc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-                  <span data-i18n="builtInList"></span>
-                </summary>
-                <p id="social-list" class="mono small muted"></p>
-              </details>
-            </div>
           </div>
         </section>
 
-        <!-- Projects -->
-        <section class="opt-card" aria-labelledby="projects-title">
-          <h2 id="projects-title" class="title" data-i18n="projectsTitle"></h2>
-          <p class="muted" data-i18n="projectsDesc"></p>
-          <div class="opt-body">
-            <table id="project-table" class="opt-table" hidden>
-              <thead>
-                <tr>
-                  <th scope="col" class="small muted" data-i18n="addressContains"></th>
-                  <td></td>
-                  <th scope="col" class="small muted" data-i18n="project"></th>
-                  <td><span class="sr-only" data-i18n="remove"></span></td>
-                </tr>
-              </thead>
-              <tbody id="project-rows"></tbody>
-            </table>
-            <p id="project-empty" class="opt-empty mono muted" hidden>github.com/acme/api → api</p>
-            <div class="opt-status">
-              <button id="add-rule" class="btn" type="button">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
-                <span id="add-rule-label"></span>
-              </button>
-              <span class="saved-slot" data-saved="projectRules"></span>
+        <!-- Language: the endonyms are never translated, so each language can
+             be found from any other. -->
+        <section class="opt-card" aria-labelledby="language-title">
+          <div class="opt-toggle">
+            <div>
+              <h2 id="language-title" class="title"><label for="language" data-i18n="languageTitle"></label></h2>
+              <p class="small muted" data-i18n="languageHint"></p>
             </div>
+            <span class="opt-toggle-end">
+              <span class="saved-slot" data-saved="language"></span>
+              <select id="language" class="input opt-select">
+                <option value="auto" data-i18n="languageAuto"></option>
+                <option value="en" lang="en">English</option>
+                <option value="zh_CN" lang="zh-CN">简体中文</option>
+                <option value="ja" lang="ja">日本語</option>
+              </select>
+            </span>
           </div>
         </section>
 
         <!-- About -->
-        <section class="opt-card" aria-labelledby="about-title">
+        <section class="opt-card" data-signed-in aria-labelledby="about-title" hidden>
           <h2 id="about-title" class="title" data-i18n="aboutTitle"></h2>
           <div class="opt-body">
             <div class="opt-about">
               <p><span class="muted" data-i18n="version"></span> <span id="version" class="mono"></span></p>
               <a id="privacy" class="btn btn--link" target="_blank" rel="noopener" data-i18n="privacy"></a>
+              <a id="source" class="btn btn--link" target="_blank" rel="noopener" data-i18n="sourceCode"></a>
               <a id="dashboard" class="btn btn--link" target="_blank" rel="noopener">
                 <span data-i18n="openDashboard"></span>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
@@ -185,19 +124,6 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
       </li>
-    </template>
-
-    <template id="project-row">
-      <tr>
-        <td><input class="input input--mono" data-field="match" autocomplete="off" spellcheck="false" /></td>
-        <td class="opt-arrow" aria-hidden="true">→</td>
-        <td><input class="input" data-field="project" autocomplete="off" /></td>
-        <td>
-          <button class="btn btn--ghost btn--icon quiet" type="button">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-          </button>
-        </td>
-      </tr>
     </template>
 
     <script type="module" src="./main.ts"></script>

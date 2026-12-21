@@ -23,9 +23,6 @@
   "accountTitle": {
     "message": "账户"
   },
-  "accountDesc": {
-    "message": "此浏览器将时间发送到的 Tokitoki 账户。"
-  },
   "accountDescOut": {
     "message": "登录后即可将浏览器时间发送到你的 Tokitoki 账户。"
   },
@@ -37,42 +34,6 @@
   },
   "signInFailed": {
     "message": "登录未完成，请重试。"
-  },
-  "recordedTitle": {
-    "message": "记录内容"
-  },
-  "recordedDesc": {
-    "message": "选择每个地址发送多少内容。页面内容和标题永远不会被记录。"
-  },
-  "domainOnly": {
-    "message": "仅域名"
-  },
-  "recommended": {
-    "message": "推荐"
-  },
-  "fullAddress": {
-    "message": "完整地址"
-  },
-  "exampleAddress": {
-    "message": "地址"
-  },
-  "exampleSent": {
-    "message": "发送"
-  },
-  "away": {
-    "message": "离开电脑时停止记录"
-  },
-  "sitesTitle": {
-    "message": "网站"
-  },
-  "sitesDesc": {
-    "message": "选择记录哪些网站。规则按域名匹配。"
-  },
-  "trackExcept": {
-    "message": "记录所有网站，以下除外"
-  },
-  "trackOnly": {
-    "message": "仅记录以下网站"
   },
   "onlyEmpty": {
     "message": "添加网站之前，不会记录任何网站。"
@@ -86,32 +47,8 @@
   "invalidSite": {
     "message": "请输入域名，例如 example.com 或 *.example.com。"
   },
-  "ignoreSocial": {
-    "message": "忽略社交媒体"
-  },
-  "builtInList": {
-    "message": "内置列表"
-  },
-  "projectsTitle": {
-    "message": "项目"
-  },
-  "projectsDesc": {
-    "message": "为匹配地址上的时间关联项目。按第一条匹配的规则计入。"
-  },
-  "addressContains": {
-    "message": "地址包含"
-  },
-  "project": {
-    "message": "项目"
-  },
   "remove": {
     "message": "删除"
-  },
-  "addRule": {
-    "message": "添加规则"
-  },
-  "addFirstRule": {
-    "message": "添加第一条规则"
   },
   "aboutTitle": {
     "message": "关于"
@@ -128,9 +65,6 @@
   "saved": {
     "message": "已保存"
   },
-  "socialIgnored": {
-    "message": "已忽略社交媒体，可在设置中更改。"
-  },
   "removeItem": {
     "message": "删除 $ITEM$",
     "placeholders": {
@@ -139,5 +73,44 @@
         "example": "github.com"
       }
     }
+  },
+  "recordTitle": {
+    "message": "记录"
+  },
+  "recordAll": {
+    "message": "默认记录所有网站"
+  },
+  "recordAllHint": {
+    "message": "关闭后，只记录在弹出窗口里手动开启的网站。"
+  },
+  "ignoreTitle": {
+    "message": "忽略名单"
+  },
+  "ignoreDesc": {
+    "message": "这些网站始终不记录。在弹出窗口里关闭的网站会自动加入。"
+  },
+  "allowTitle": {
+    "message": "记录名单"
+  },
+  "allowDesc": {
+    "message": "只记录这些网站。在弹出窗口里开启的网站会自动加入。"
+  },
+  "authWorking": {
+    "message": "正在完成登录…"
+  },
+  "authDone": {
+    "message": "已登录，可以关闭此页。"
+  },
+  "languageTitle": {
+    "message": "语言"
+  },
+  "languageHint": {
+    "message": "弹窗和设置页使用的语言。"
+  },
+  "languageAuto": {
+    "message": "跟随浏览器"
+  },
+  "sourceCode": {
+    "message": "源代码"
   }
 }

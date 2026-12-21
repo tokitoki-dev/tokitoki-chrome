@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tokitoki</title>
+    <link rel="stylesheet" href="~/assets/tokens.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Where the server sends sign-in back to (lib/auth.ts). It finishes the
+         flow and closes itself; the text is for the second it is visible, or
+         for when it cannot close. -->
+    <main class="auth">
+      <span class="brand">
+        <img class="on-light" src="/logo/tokitoki-lockup.svg" width="110" height="24" alt="Tokitoki" />
+        <img class="on-dark" src="/logo/tokitoki-lockup-bright.svg" width="110" height="24" alt="Tokitoki" />
+      </span>
+      <p id="status" class="muted" role="status" data-i18n="authWorking"></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
