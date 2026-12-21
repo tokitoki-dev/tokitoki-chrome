@@ -11,9 +11,14 @@ and `/oauth/token` on tokitoki.dev (tokitoki-nextjs, `app/oauth/`), which
 need the `client_oauth_codes` migration.
 
 1. Bump `version` in `package.json` (and `package-lock.json`); the manifest
-   takes it from there. The first release is 0.0.1.
-2. `make check`, then `npm run zip`: `.output/tokitoki-chrome-<version>-chrome.zip`.
-3. First release only: upload the zip as a new item in the
+   takes it from there. The first release is 0.0.1. Commit it to main.
+2. Tag that commit and push the tag:
+   `git tag v0.0.1 && git push origin v0.0.1`. The Release workflow
+   (`.github/workflows/release.yml`) checks that the tag names the version in
+   `package.json`, runs the checks and tests, and publishes a GitHub release
+   with `tokitoki-chrome-<version>-chrome.zip` attached and notes made from
+   the commits since the last tag.
+3. Upload that zip to the store. First release only: upload it as a new item in the
    [Developer Dashboard](https://chrome.google.com/webstore/devconsole) and
    note the item's id. Add it to `BROWSER_EXTENSION_IDS` on the server and
    deploy: in production the server lets only the extensions named there sign
