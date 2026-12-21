@@ -1,0 +1,411 @@
+/* Tokitoki extension: tokens, type and controls, shared by every page.
+   Colour values are the web dashboard's (tokitoki-nextjs/app/globals.css),
+   light and dark; the scheme follows the system unless a page says otherwise
+   (see data-theme below). */
+
+@import '@fontsource/public-sans/latin-400.css';
+@import '@fontsource/public-sans/latin-600.css';
+
+:root {
+  color-scheme: light dark;
+
+  /* light-dark(light value, dark value): the scheme in force picks. */
+  --background: light-dark(oklch(0.985 0.001 240), oklch(0.148 0.004 228.8));
+  --foreground: light-dark(oklch(0.16 0.004 240), oklch(0.987 0.002 197.1));
+  --card: light-dark(oklch(1 0 0), oklch(0.218 0.008 223.9));
+  --card-border: light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 8%));
+  --muted: light-dark(oklch(0.97 0.001 240), oklch(0.275 0.011 216.9));
+  --muted-foreground: light-dark(oklch(0.55 0.006 240), oklch(0.723 0.014 214.4));
+  --border: light-dark(oklch(0.922 0.002 240), oklch(1 0 0 / 10%));
+  --input: light-dark(oklch(0.922 0.002 240), oklch(1 0 0 / 15%));
+  --ring: light-dark(oklch(0.7 0.004 240), oklch(0.56 0.021 213.5));
+  --primary: light-dark(#0f766e, #14b8a6);
+  --primary-foreground: light-dark(oklch(1 0 0), oklch(0.21 0.02 190));
+  --chart-brand: #0d9488;
+  --destructive: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
+
+  --focus-ring: color-mix(in oklch, var(--ring) 50%, transparent);
+  --outline-surface: color-mix(in oklch, var(--input) 30%, transparent);
+
+  --radius: 6px;
+  --radius-card: 10px;
+
+  --font-sans: 'Public Sans', system-ui, sans-serif;
+  --font-zh: 'Public Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-ja: 'Public Sans', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  /* No web font: the system's own monospace, for domains and addresses. */
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --text: 13px;
+  --text-sm: 12px;
+  --leading: 1.5;
+  --weight: 400;
+  --weight-strong: 600;
+
+  --control: 32px;
+  --control-compact: 24px;
+  --duration: 150ms;
+}
+
+/* Which scheme is in force: the system's, unless a page sets data-theme on
+   the root (the popup does, to follow the site it is opened on). The dark
+   values are the dashboard's dark theme. The fills diverge: the bright brand
+   teal is the primary there, carrying dark text, where light mode steps down
+   to #0f766e for white text. --chart-brand clears 3:1 in both. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text);
+  font-weight: var(--weight);
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+}
+:lang(zh) {
+  font-family: var(--font-zh);
+}
+:lang(ja) {
+  font-family: var(--font-ja);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.title {
+  font-weight: var(--weight-strong);
+}
+.muted {
+  color: var(--muted-foreground);
+}
+.small {
+  font-size: var(--text-sm);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--control);
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color var(--duration),
+    color var(--duration),
+    border-color var(--duration),
+    transform var(--duration);
+  &:active {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+  }
+}
+.btn--compact {
+  height: var(--control-compact);
+  padding: 0 8px;
+  gap: 4px;
+}
+.btn--icon {
+  width: var(--control);
+  padding: 0;
+}
+.btn--icon.btn--compact {
+  width: var(--control-compact);
+}
+.btn--block {
+  width: 100%;
+}
+.btn--primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  &:hover {
+    background: color-mix(in oklch, var(--primary) 90%, var(--foreground));
+  }
+}
+.btn--ghost:hover {
+  background: var(--muted);
+}
+.btn--outline {
+  background: var(--outline-surface);
+  border-color: var(--border);
+  &:hover {
+    background: var(--muted);
+  }
+}
+.btn--link {
+  height: auto;
+  padding: 0;
+  gap: 4px;
+  color: var(--primary);
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  &:active {
+    transform: none;
+  }
+}
+
+/* ---------- Inputs ---------- */
+.input {
+  height: var(--control);
+  width: 100%;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  transition: border-color var(--duration);
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+  &:focus-visible {
+    border-color: var(--ring);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--destructive);
+  }
+}
+.input--mono {
+  font-family: var(--font-mono);
+}
+
+.radio {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+}
+
+/* Segmented control: radio inputs, each followed by its label */
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  & input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  & label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 24px;
+    padding: 0 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color var(--duration);
+  }
+  & .seg-check {
+    display: none;
+    color: var(--primary);
+  }
+  & input:checked + label {
+    background: var(--card);
+    border-color: var(--card-border);
+  }
+  & input:checked + label .seg-check {
+    display: inline;
+  }
+  & input:focus-visible + label {
+    outline: 3px solid var(--focus-ring);
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius);
+  background: var(--muted);
+  font-size: var(--text-sm);
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.note {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+/* "Saved", next to the control that changed; fades out after 2s */
+.saved {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  animation: saved-fade 2s forwards;
+}
+@keyframes saved-fade {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Switch: <input type="checkbox" role="switch" class="switch"> ---------- */
+.switch {
+  appearance: none;
+  flex: none;
+  margin: 0;
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--input);
+  cursor: pointer;
+  transition: background-color var(--duration);
+  &::before {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    /* The off thumb in muted-foreground, so the control reads at 3:1 */
+    background: var(--muted-foreground);
+    transition:
+      transform var(--duration),
+      background-color var(--duration);
+  }
+  &:checked {
+    background: var(--primary);
+  }
+  &:checked::before {
+    transform: translateX(14px);
+    background: var(--primary-foreground);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+/* ---------- Favicon, with a neutral letter tile behind it ---------- */
+.favicon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 4px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 10px;
+  font-weight: var(--weight-strong);
+  line-height: 1;
+  overflow: hidden;
+  & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Once an icon shows, it sits on white, not on the letter it replaces. */
+  &:has(img[src]) {
+    background: var(--card);
+    color: transparent;
+  }
+}
+/* An icon drawn all in the card's own tone would vanish on it: a white mark
+   in light mode, a black one in dark. It gets a tile in the opposite tone. */
+.favicon[data-icon-tone='light']:has(img[src]) {
+  background: light-dark(var(--foreground), var(--card));
+}
+.favicon[data-icon-tone='dark']:has(img[src]) {
+  background: light-dark(var(--card), var(--foreground));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+  .btn:active {
+    transform: none;
+  }
+}

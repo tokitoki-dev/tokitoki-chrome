@@ -1,0 +1,143 @@
+{
+  "extName": {
+    "message": "Tokitoki"
+  },
+  "extDescription": {
+    "message": "See where your time in the browser goes."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "signIn": {
+    "message": "Sign in"
+  },
+  "recordSite": {
+    "message": "Record this site"
+  },
+  "browserPages": {
+    "message": "Browser pages aren't recorded."
+  },
+  "optionsTitle": {
+    "message": "Tokitoki options"
+  },
+  "accountTitle": {
+    "message": "Account"
+  },
+  "accountDesc": {
+    "message": "The Tokitoki account this browser sends its time to."
+  },
+  "accountDescOut": {
+    "message": "Sign in to send your browser time to your Tokitoki account."
+  },
+  "signedIn": {
+    "message": "Signed in"
+  },
+  "signOut": {
+    "message": "Sign out"
+  },
+  "signInFailed": {
+    "message": "Couldn't sign in. Try again."
+  },
+  "recordedTitle": {
+    "message": "What's recorded"
+  },
+  "recordedDesc": {
+    "message": "Choose how much of each address is sent. Page content and titles are never recorded."
+  },
+  "domainOnly": {
+    "message": "Domain only"
+  },
+  "recommended": {
+    "message": "Recommended"
+  },
+  "fullAddress": {
+    "message": "Full address"
+  },
+  "exampleAddress": {
+    "message": "Address"
+  },
+  "exampleSent": {
+    "message": "Sent"
+  },
+  "away": {
+    "message": "Stop recording when I'm away from the computer"
+  },
+  "sitesTitle": {
+    "message": "Sites"
+  },
+  "sitesDesc": {
+    "message": "Choose which sites are recorded. Rules match by domain."
+  },
+  "trackExcept": {
+    "message": "Record every site except these"
+  },
+  "trackOnly": {
+    "message": "Record only these sites"
+  },
+  "onlyEmpty": {
+    "message": "No sites are recorded until you add one."
+  },
+  "sitePattern": {
+    "message": "Site rule"
+  },
+  "addSite": {
+    "message": "Add site"
+  },
+  "invalidSite": {
+    "message": "Enter a domain, like example.com or *.example.com."
+  },
+  "ignoreSocial": {
+    "message": "Ignore social media"
+  },
+  "builtInList": {
+    "message": "Built-in list"
+  },
+  "projectsTitle": {
+    "message": "Projects"
+  },
+  "projectsDesc": {
+    "message": "Link time on matching addresses to a project. The first matching rule counts."
+  },
+  "addressContains": {
+    "message": "Address contains"
+  },
+  "project": {
+    "message": "Project"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "addRule": {
+    "message": "Add rule"
+  },
+  "addFirstRule": {
+    "message": "Add the first rule"
+  },
+  "aboutTitle": {
+    "message": "About"
+  },
+  "version": {
+    "message": "Version"
+  },
+  "privacy": {
+    "message": "Privacy"
+  },
+  "openDashboard": {
+    "message": "Open dashboard"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "socialIgnored": {
+    "message": "Social media is ignored. Change it in Settings."
+  },
+  "removeItem": {
+    "message": "Remove $ITEM$",
+    "placeholders": {
+      "item": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  }
+}

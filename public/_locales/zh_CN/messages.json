@@ -1,0 +1,143 @@
+{
+  "extName": {
+    "message": "Tokitoki"
+  },
+  "extDescription": {
+    "message": "看看你在浏览器里的时间都去了哪里。"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "signIn": {
+    "message": "登录"
+  },
+  "recordSite": {
+    "message": "记录此网站"
+  },
+  "browserPages": {
+    "message": "浏览器内置页面不会被记录。"
+  },
+  "optionsTitle": {
+    "message": "Tokitoki 选项"
+  },
+  "accountTitle": {
+    "message": "账户"
+  },
+  "accountDesc": {
+    "message": "此浏览器将时间发送到的 Tokitoki 账户。"
+  },
+  "accountDescOut": {
+    "message": "登录后即可将浏览器时间发送到你的 Tokitoki 账户。"
+  },
+  "signedIn": {
+    "message": "已登录"
+  },
+  "signOut": {
+    "message": "退出登录"
+  },
+  "signInFailed": {
+    "message": "登录未完成，请重试。"
+  },
+  "recordedTitle": {
+    "message": "记录内容"
+  },
+  "recordedDesc": {
+    "message": "选择每个地址发送多少内容。页面内容和标题永远不会被记录。"
+  },
+  "domainOnly": {
+    "message": "仅域名"
+  },
+  "recommended": {
+    "message": "推荐"
+  },
+  "fullAddress": {
+    "message": "完整地址"
+  },
+  "exampleAddress": {
+    "message": "地址"
+  },
+  "exampleSent": {
+    "message": "发送"
+  },
+  "away": {
+    "message": "离开电脑时停止记录"
+  },
+  "sitesTitle": {
+    "message": "网站"
+  },
+  "sitesDesc": {
+    "message": "选择记录哪些网站。规则按域名匹配。"
+  },
+  "trackExcept": {
+    "message": "记录所有网站，以下除外"
+  },
+  "trackOnly": {
+    "message": "仅记录以下网站"
+  },
+  "onlyEmpty": {
+    "message": "添加网站之前，不会记录任何网站。"
+  },
+  "sitePattern": {
+    "message": "网站规则"
+  },
+  "addSite": {
+    "message": "添加网站"
+  },
+  "invalidSite": {
+    "message": "请输入域名，例如 example.com 或 *.example.com。"
+  },
+  "ignoreSocial": {
+    "message": "忽略社交媒体"
+  },
+  "builtInList": {
+    "message": "内置列表"
+  },
+  "projectsTitle": {
+    "message": "项目"
+  },
+  "projectsDesc": {
+    "message": "为匹配地址上的时间关联项目。按第一条匹配的规则计入。"
+  },
+  "addressContains": {
+    "message": "地址包含"
+  },
+  "project": {
+    "message": "项目"
+  },
+  "remove": {
+    "message": "删除"
+  },
+  "addRule": {
+    "message": "添加规则"
+  },
+  "addFirstRule": {
+    "message": "添加第一条规则"
+  },
+  "aboutTitle": {
+    "message": "关于"
+  },
+  "version": {
+    "message": "版本"
+  },
+  "privacy": {
+    "message": "隐私"
+  },
+  "openDashboard": {
+    "message": "打开仪表盘"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "socialIgnored": {
+    "message": "已忽略社交媒体，可在设置中更改。"
+  },
+  "removeItem": {
+    "message": "删除 $ITEM$",
+    "placeholders": {
+      "item": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tokitoki</title>
+    <link rel="stylesheet" href="~/assets/tokens.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="head">
+      <!-- The website's lockup (tokitoki-nextjs/public/logos), mark and
+           wordmark as one drawing; the bright one is drawn for dark grounds.
+           Only one is displayed, so the name is read once. -->
+      <span class="brand">
+        <img class="on-light" src="/logo/tokitoki-lockup.svg" width="92" height="20" alt="Tokitoki" />
+        <img class="on-dark" src="/logo/tokitoki-lockup-bright.svg" width="92" height="20" alt="Tokitoki" />
+      </span>
+      <button
+        id="settings"
+        class="btn btn--ghost btn--icon btn--compact quiet"
+        type="button"
+        data-i18n-aria-label="settings"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+          ></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Signed out: nothing is recorded until the person signs in. -->
+    <section id="signed-out" class="sec" hidden>
+      <button id="sign-in" class="btn btn--primary btn--block" type="button" data-i18n="signIn"></button>
+    </section>
+
+    <!-- Signed in, on a web page: the site's switch and today on the ruler. -->
+    <section id="site" class="sec site" hidden>
+      <!-- The site's icon, large and faint, as the section's background. -->
+      <span class="site-mark favicon" aria-hidden="true">
+        <span id="site-letter"></span>
+        <img id="site-icon" alt="" />
+      </span>
+      <div class="site-row">
+        <!-- Not shown; screen readers hear it with the switch. -->
+        <span id="site-domain" class="visually-hidden"></span>
+        <input
+          id="site-tracked"
+          class="switch"
+          type="checkbox"
+          role="switch"
+          data-i18n-aria-label="recordSite"
+          aria-describedby="site-domain"
+        />
+      </div>
+      <svg id="ruler" class="ruler" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </section>
+
+    <!-- Signed in, on a page that is not a website. -->
+    <section id="unsupported" class="sec unsupported" hidden>
+      <p class="muted" data-i18n="browserPages"></p>
+    </section>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

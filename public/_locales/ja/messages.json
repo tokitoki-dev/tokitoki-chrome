@@ -1,0 +1,143 @@
+{
+  "extName": {
+    "message": "Tokitoki"
+  },
+  "extDescription": {
+    "message": "ブラウザで過ごした時間の行き先を確認できます。"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "signIn": {
+    "message": "サインイン"
+  },
+  "recordSite": {
+    "message": "このサイトを記録"
+  },
+  "browserPages": {
+    "message": "ブラウザのページは記録されません。"
+  },
+  "optionsTitle": {
+    "message": "Tokitoki の設定"
+  },
+  "accountTitle": {
+    "message": "アカウント"
+  },
+  "accountDesc": {
+    "message": "このブラウザが時間を送る Tokitoki アカウントです。"
+  },
+  "accountDescOut": {
+    "message": "サインインすると、ブラウザで過ごした時間を Tokitoki アカウントに送れます。"
+  },
+  "signedIn": {
+    "message": "サインイン済み"
+  },
+  "signOut": {
+    "message": "サインアウト"
+  },
+  "signInFailed": {
+    "message": "サインインできませんでした。もう一度お試しください。"
+  },
+  "recordedTitle": {
+    "message": "記録する内容"
+  },
+  "recordedDesc": {
+    "message": "アドレスをどこまで送るかを選びます。ページの内容とタイトルは記録されません。"
+  },
+  "domainOnly": {
+    "message": "ドメインのみ"
+  },
+  "recommended": {
+    "message": "おすすめ"
+  },
+  "fullAddress": {
+    "message": "完全なアドレス"
+  },
+  "exampleAddress": {
+    "message": "アドレス"
+  },
+  "exampleSent": {
+    "message": "送信"
+  },
+  "away": {
+    "message": "パソコンから離れたら記録を止める"
+  },
+  "sitesTitle": {
+    "message": "サイト"
+  },
+  "sitesDesc": {
+    "message": "記録するサイトを選びます。ルールはドメインで照合します。"
+  },
+  "trackExcept": {
+    "message": "以下を除くすべてのサイトを記録"
+  },
+  "trackOnly": {
+    "message": "以下のサイトだけを記録"
+  },
+  "onlyEmpty": {
+    "message": "サイトを追加するまで、何も記録されません。"
+  },
+  "sitePattern": {
+    "message": "サイトのルール"
+  },
+  "addSite": {
+    "message": "サイトを追加"
+  },
+  "invalidSite": {
+    "message": "example.com や *.example.com のようなドメインを入力してください。"
+  },
+  "ignoreSocial": {
+    "message": "SNS を無視"
+  },
+  "builtInList": {
+    "message": "組み込みリスト"
+  },
+  "projectsTitle": {
+    "message": "プロジェクト"
+  },
+  "projectsDesc": {
+    "message": "一致するアドレスの時間をプロジェクトに結び付けます。最初に一致したルールが使われます。"
+  },
+  "addressContains": {
+    "message": "アドレスに含む"
+  },
+  "project": {
+    "message": "プロジェクト"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "addRule": {
+    "message": "ルールを追加"
+  },
+  "addFirstRule": {
+    "message": "最初のルールを追加"
+  },
+  "aboutTitle": {
+    "message": "情報"
+  },
+  "version": {
+    "message": "バージョン"
+  },
+  "privacy": {
+    "message": "プライバシー"
+  },
+  "openDashboard": {
+    "message": "ダッシュボードを開く"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "socialIgnored": {
+    "message": "SNS は無視されています。設定で変更できます。"
+  },
+  "removeItem": {
+    "message": "$ITEM$ を削除",
+    "placeholders": {
+      "item": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  }
+}
