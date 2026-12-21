@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Tokitoki"
+    "message": "Tokitoki – サイト滞在時間トラッカー"
   },
   "extDescription": {
-    "message": "ブラウザで過ごした時間の行き先を確認できます。"
+    "message": "Tokitoki のサイト滞在時間トラッカー。各サイトを見ていた時間を記録し、コーディング時間と一緒に確認できます。記録はドメインのみ。"
   },
   "settings": {
     "message": "設定"

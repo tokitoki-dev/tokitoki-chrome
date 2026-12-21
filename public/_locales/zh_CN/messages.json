@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Tokitoki"
+    "message": "Tokitoki – 网站时间追踪"
   },
   "extDescription": {
-    "message": "看看你在浏览器里的时间都去了哪里。"
+    "message": "Tokitoki 的网站时间追踪：记录你在每个网站上停留的时间，和编程时间放在一起。只记录域名，不记录页面。"
   },
   "settings": {
     "message": "设置"

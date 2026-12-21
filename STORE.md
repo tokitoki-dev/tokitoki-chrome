@@ -31,27 +31,34 @@ https://github.com/tokitoki-dev/tokitoki-chrome/issues.
 **Single purpose**: records how long each website is in front while the
 person is at the computer, and sends it to their Tokitoki account.
 
-### Summary (132 characters at most)
+### Title and summary
 
-- en: See where your time in the browser goes: which sites you spend time on, sent to your Tokitoki account.
-- zh_CN: 看看浏览器里的时间都花在了哪里：记录你在各个网站上停留的时间，并同步到你的 Tokitoki 账户。
-- ja: ブラウザで過ごす時間の行き先を見える化。どのサイトにどれだけ時間を使ったかを記録し、Tokitoki アカウントに送ります。
+The store takes both from the manifest, so they live in
+`public/_locales/<language>/messages.json`, not in the dashboard:
+`extName` is the title (75 characters at most) and `extDescription` the
+summary under it (132 at most). They carry the words people search for
+(website time tracker, 网站时间追踪, サイト滞在時間トラッカー) once each; the
+store treats a word repeated more than five times across the listing as spam.
 
 ### Description
 
+Must not repeat the summary, and must not promise what the dashboard does not
+show yet (time per site is stored, not yet drawn).
+
 en:
 
-> Tokitoki shows where your time goes. This extension adds your browser to it:
-> every minute you are at the computer, it notes which site is in front and
-> sends that to your Tokitoki account, beside the time from your editor and
-> your other apps.
+> Tokitoki is a time tracker for developers. This extension adds your browser
+> to it: every minute you are at the computer, it notes which website is in
+> front and sends that to your Tokitoki account, beside your coding time and
+> your other apps. Together they show where your screen time goes, which is
+> where productivity starts.
 >
-> - Only the site's domain is recorded (github.com), never the page address,
->   its title or anything on it.
+> - Privacy first: only the site's domain is recorded (github.com), never the
+>   page address, its title or anything on it.
 > - Nothing is recorded while you are away from the computer, while another
 >   application is in front, or while you are signed out.
-> - Keep any site out of it, or record only the sites you list. The popup's
->   switch does it for the site you are on.
+> - Ignore any site, or track only the sites you list. The popup's switch does
+>   it for the site you are on.
 > - The popup shows today's time on the current site.
 > - In English, 中文 or 日本語; it follows your browser unless you pick one.
 >
@@ -62,10 +69,11 @@ en:
 
 zh_CN:
 
-> Tokitoki 帮你看清时间花在了哪里。这个扩展把浏览器也纳入进来：你在电脑前的每一分钟，
-> 它都会记下当前位于最前面的网站，并发送到你的 Tokitoki 账户，和编辑器、其他应用的时间放在一起。
+> Tokitoki 是面向开发者的时间追踪工具。这个扩展把浏览器也纳入进来：你在电脑前的每一分钟，
+> 它都会记下当前位于最前面的网站，并发送到你的 Tokitoki 账户，和编程时间、其他应用的时间放在一起，
+> 让你看清屏幕时间究竟花在了哪里，提高效率从这里开始。
 >
-> - 只记录网站的域名（如 github.com），不记录页面地址、标题或页面内容。
+> - 隐私优先：只记录网站的域名（如 github.com），不记录页面地址、标题或页面内容。
 > - 你离开电脑、切到其他应用或未登录时，不做任何记录。
 > - 可以忽略任意网站，或只记录你列出的网站；弹窗里的开关可以直接处理当前网站。
 > - 弹窗会显示今天在当前网站上花的时间。
@@ -78,11 +86,12 @@ zh_CN:
 
 ja:
 
-> Tokitoki は時間の使い道を見える化します。この拡張機能はブラウザもその対象にします。
-> パソコンの前にいる間、1 分ごとに最前面のサイトを記録し、Tokitoki アカウントに送ります。
-> エディタや他のアプリの時間と一緒に確認できます。
+> Tokitoki は開発者向けの時間計測ツールです。この拡張機能はブラウザもその対象にします。
+> パソコンの前にいる間、1 分ごとに最前面のサイトを記録して Tokitoki アカウントに送り、
+> コーディング時間や他のアプリの時間と一緒に表示します。スクリーンタイムの使い道が分かれば、
+> 作業効率の見直しにつながります。
 >
-> - 記録するのはサイトのドメイン（github.com など）だけで、ページのアドレス、タイトル、内容は記録しません。
+> - プライバシー重視：記録するのはサイトのドメイン（github.com など）だけで、ページのアドレス、タイトル、内容は記録しません。
 > - パソコンから離れているとき、他のアプリが前面にあるとき、サインインしていないときは何も記録しません。
 > - 任意のサイトを記録から外したり、リストにあるサイトだけを記録したりできます。ポップアップのスイッチで今のサイトをすぐに切り替えられます。
 > - ポップアップに今日このサイトで過ごした時間を表示します。

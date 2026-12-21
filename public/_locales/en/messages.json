@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Tokitoki"
+    "message": "Tokitoki – Website Time Tracker"
   },
   "extDescription": {
-    "message": "See where your time in the browser goes."
+    "message": "Website time tracker for Tokitoki: records how long each site is in front, next to your coding time. Domains only, never pages."
   },
   "settings": {
     "message": "Settings"

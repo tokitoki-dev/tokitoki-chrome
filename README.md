@@ -1,6 +1,14 @@
 # tokitoki-chrome
 
-The Tokitoki browser extension for Chrome and other Chromium browsers.
+The Tokitoki browser extension for Chrome and other Chromium browsers: it
+records which sites you spend time on and sends that to your
+[Tokitoki](https://tokitoki.dev) account.
+
+| Popup | Settings |
+| --- | --- |
+| ![The popup on a site: a switch to stop recording it, and today's time on it](store/en-1-popup.png) | ![The settings: account, which sites are recorded, language](store/en-2-settings.png) |
+
+Screenshots in 中文 and 日本語 are in [store/](store/).
 
 Work in progress. Done so far:
 
