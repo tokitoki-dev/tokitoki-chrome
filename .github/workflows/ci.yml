@@ -26,4 +26,6 @@ jobs:
         with:
           name: tokitoki-chrome
           path: .output/*.zip
+          # .output starts with a dot, and v4 skips hidden paths by default.
+          include-hidden-files: true
           if-no-files-found: error
